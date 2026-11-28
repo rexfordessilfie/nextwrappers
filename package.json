@@ -3,9 +3,17 @@
   "private": true,
   "license": "MIT",
   "scripts": {
+    "install:core": "yarn --cwd packages/core install --frozen-lockfile",
+    "install:async-local-storage": "yarn --cwd packages/async-local-storage install --frozen-lockfile",
+    "install:matching-paths": "yarn --cwd packages/matching-paths install --frozen-lockfile",
+    "install:packages": "yarn install:core && yarn install:async-local-storage && yarn install:matching-paths",
     "build:core": "yarn --cwd packages/core build",
     "build:async-local-storage": "yarn --cwd packages/async-local-storage build",
     "build:matching-paths": "yarn --cwd packages/matching-paths build",
-    "build": "yarn build:core && yarn build:async-local-storage && yarn build:matching-paths"
+    "build": "yarn build:core && yarn build:async-local-storage && yarn build:matching-paths",
+    "test:core": "yarn --cwd packages/core test",
+    "test:matching-paths": "yarn --cwd packages/matching-paths test",
+    "test": "yarn test:core && yarn test:matching-paths",
+    "test:pack": "node scripts/pack-smoke.mjs"
   }
 }

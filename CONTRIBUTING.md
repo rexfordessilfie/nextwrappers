@@ -10,8 +10,8 @@ Experiencing any bugs or issues with this project?
 # Development
 Follow the following steps to get started with contributing code to this project:
 1. Fork this repository
-2. Clone the repository to your computer: `git clone https://github.com/{your-username}/next-route-handler-wrappers.git`
-3. Run `yarn install` to install all project dependencies
+2. Clone the repository to your computer: `git clone https://github.com/{your-username}/nextwrappers.git`
+3. Run `yarn install:packages` from the repo root to install each package's dependencies (each package under `packages/` has its own `yarn.lock`; there is no workspace install)
 4. Create a branch for the changes you would like to make, giving it a meaningful name (e.g `add-response-types`, `fix-response-types`, etc.)
 
 ## Pull Requests
@@ -27,6 +27,7 @@ This project uses [ava](https://github.com/avajs/ava) for testing. Some good tes
 1. Add tests for the changes/fixes being introduced by your PR
 2. Ensure that all tests are passing by running `yarn test`
 3. Ensure that the project still builds with `yarn build`
+4. If you touch `package.json` entry fields, `exports`, or `tsup.config.ts`, run `yarn test:pack` (packs each package and `require()`s / `import`s it from a clean consumer)
 
 ## Documenttation
 If your PR introduces any breaking changes (e.g changes in API), kindly update the documentation to reflect this on your PR's branch. 

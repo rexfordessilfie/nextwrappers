@@ -52,9 +52,9 @@ export default hello((req) => {
 * `chain()`, `chainM()` - For creating a chain of Route Handler/Middleware wrappers.
 * `merge()`, `mergeM()` - For merging two Route Handler/Middleware wrappers.
 
-See more in [Features](https://github.com/rexfordessilfie/next-route-handler-wrappers#features-).
+See more in [Features](https://github.com/rexfordessilfie/nextwrappers#features-).
 
 # Use-Cases 📝
-See more in [Use-Cases](https://github.com/rexfordessilfie/next-route-handler-wrappers#use-cases-).
+See more in [Use-Cases](https://github.com/rexfordessilfie/nextwrappers#use-cases-).
 
-Also see [Using 3rd-Party Route Handlers](https://github.com/rexfordessilfie/next-route-handler-wrappers#using-3rd-party-route-handlers) for use with route handlers from libraries.
+Also see [Using 3rd-Party Route Handlers](https://github.com/rexfordessilfie/nextwrappers#using-3rd-party-route-handlers) for use with route handlers from libraries.

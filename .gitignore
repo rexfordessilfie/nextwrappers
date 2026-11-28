@@ -5,3 +5,4 @@ scratch.ts
 
 examples/demo*
 yarn-error.log
+*.tgz

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      # Node 22 is an active/maintenance LTS line. Packages are installed with
+      # Yarn Classic (preinstalled on GitHub-hosted runners), one lockfile per
+      # package; there is no workspace install.
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 22
+
+      - name: Install
+        run: yarn install:packages
+
+      - name: Build
+        run: yarn build
+
+      - name: Test
+        run: yarn test
+
+      - name: Pack smoke (npm pack + require/import from a clean consumer)
+        run: yarn test:pack
